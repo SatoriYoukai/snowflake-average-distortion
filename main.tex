@@ -1,0 +1,160 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\IfFileExists{microtype.sty}{\usepackage{microtype}}{}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\R}{R_{\omega}}
+\setlength{\emergencystretch}{2em}
+\hypersetup{pdfauthor={Siyuan Li},pdftitle={Uniform average distortion of Banach space snowflakes}}
+\title{Uniform average distortion of Banach space snowflakes}
+\author{Siyuan Li}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-2em}
+\begin{abstract}
+Every snowflake of a separable Banach space embeds into the original
+space with $p$-average distortion at most $3$, uniformly over
+$1\le p<\infty$ and $0<\omega<1$. This answers Question~38 of
+Naor~\cite{Naor} affirmatively. We apply an odd radial power
+map to the oriented sides of a triangle. The three pairwise sums of the
+resulting vectors recover each vector and give an estimate that survives
+averaging over the three vertices.
+\end{abstract}
+
+\section{The result}
+
+For a normed space $X$ and $0<\omega<1$, write
+$d_\omega(x,y)=\norm{x-y}^{\omega}$ for the snowflake metric.
+Naor~\cite[Proposition~37 and Question~38]{Naor} obtained a bound
+on the $p$-average distortion of $(X,d_\omega)$ into $X$ depending on
+$p$ and $\omega$, and asked whether an absolute bound holds.
+
+\begin{theorem}\label{thm:main}
+Let $X$ be a separable real Banach space, let $\mu$ be a Borel probability
+measure on $X$, and let $1\le p<\infty$ and $0<\omega<1$. There is a
+map $f\colon X\to X$ such that for all $x,y\in X$,
+\[
+  \norm{f(x)-f(y)}\le 3\, d_\omega(x,y),
+\]
+and
+\[
+  \iint_{X\times X}\norm{f(x)-f(y)}^p\,d\mu(x)\,d\mu(y)
+  \ \ge\
+  \iint_{X\times X} d_\omega(x,y)^p\,d\mu(x)\,d\mu(y).
+\]
+Both integrals are understood in $[0,\infty]$.
+\end{theorem}
+
+The proof uses only real scalar multiplication, so it also applies to
+complex Banach spaces regarded as real spaces.
+
+\section{A triangle estimate}
+
+Define the radial map $\R\colon X\to X$ by
+\[
+  \R(u)=
+  \begin{cases}
+    \norm{u}^{\omega-1}u &\text{if }u\ne 0,\\
+    0 &\text{if }u=0,
+  \end{cases}
+  \qquad F_z(x)=\R(x-z).
+\]
+In particular $\norm{F_z(x)}=\norm{x-z}^{\omega}$.
+
+\begin{lemma}\label{lem:triangle}
+For all $x,y,z\in X$,
+\[
+  \norm{F_z(x)-F_z(y)}\le 2\,d_\omega(x,y).
+\]
+Moreover,
+\[
+  2\,d_\omega(x,y)
+  \le \norm{F_x(y)-F_x(z)}+\norm{F_y(z)-F_y(x)}+\norm{F_z(x)-F_z(y)}.
+\]
+\end{lemma}
+
+\begin{proof}
+Put $a=\norm{x-z}$, $b=\norm{y-z}$ and $d=\norm{x-y}$, interchanging
+$x$ and $y$ if necessary so that $a\ge b$. If $b=0$ the image distance
+is $d^\omega$, and if $d=0$ both distances vanish. Assume $b,d>0$ and
+write $A=a^{\omega-1}$ and $B=b^{\omega-1}$, so $B\ge A>0$.
+
+When $d\ge a$, the triangle inequality gives the upper bound
+$a^\omega+b^\omega\le 2d^\omega$. When $d<a$, write
+\[
+  F_z(x)-F_z(y)=A(x-y)-(B-A)(y-z).
+\]
+Since $(B-A)b=b^\omega-Ab\le a^\omega-Ab=A(a-b)$ and $a-b\le d$,
+\[
+  \norm{F_z(x)-F_z(y)}
+  \le Ad+(B-A)b\le 2Ad\le 2d^\omega.
+\]
+This proves the first assertion.
+
+For arbitrary $x,y,z$, set $P=\R(x-y)$, $Q=\R(y-z)$ and $T=\R(z-x)$.
+Since $\R$ is odd,
+\begin{align*}
+  F_x(z)-F_x(y)&=T+P,\\
+  F_y(x)-F_y(z)&=P+Q,\\
+  F_z(y)-F_z(x)&=Q+T.
+\end{align*}
+The desired inequality follows by taking norms in
+$2P=(T+P)+(P+Q)-(Q+T)$ and using $\norm{P}=d_\omega(x,y)$.
+\end{proof}
+
+\section{Choosing the centre}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Put $q=p\omega>0$ and $H_z(x,y)=\norm{F_z(x)-F_z(y)}^p$. Write
+\[
+  I=\iint\norm{x-y}^q\,d\mu(x)\,d\mu(y),
+  \qquad
+  J(z)=\iint H_z(x,y)\,d\mu(x)\,d\mu(y).
+\]
+The radial map is continuous away from zero and continuous at zero by
+$\norm{\R(u)}=\norm{u}^\omega$. Thus $(x,y,z)\mapsto H_z(x,y)$ is
+continuous. Separability ensures that the Borel $\sigma$-algebra on each
+finite product is the product Borel $\sigma$-algebra, since the product
+has a countable base of open rectangles. In particular Tonelli's theorem
+applies and $J$ is measurable.
+
+First suppose $I<\infty$. Divide the second inequality of
+Lemma~\ref{lem:triangle} by $3$ and apply convexity of $t\mapsto t^p$
+on $[0,\infty)$ to obtain
+\[
+ \left(\frac23\right)^p\norm{x-y}^q
+ \le \frac{H_x(y,z)+H_y(z,x)+H_z(x,y)}{3}.
+\]
+Integrating against $\mu^{\otimes 3}$ and using cyclic symmetry yields
+$(2/3)^p I\le \int J(z)\,d\mu(z)$. Hence some $z$ satisfies $J(z)\ge (2/3)^p I$. Indeed, otherwise
+$(2/3)^p I-J$ would be everywhere positive and have positive integral.
+For this $z$, set $f=\tfrac32 F_z$. Its $p$-th power pair integral is
+$(3/2)^p J(z)\ge I$, and its required global bound follows from the
+first inequality of Lemma~\ref{lem:triangle}.
+
+Finally suppose $I=\infty$ and fix any $z\in X$. The inequality
+\[
+  \norm{x-y}^q\le 2^q\big(\norm{x-z}^q+\norm{y-z}^q\big)
+\]
+implies $\int\norm{F_z(x)}^p\,d\mu(x)=\int\norm{x-z}^q\,d\mu(x)=\infty$.
+For every fixed $y$ we have
+\[
+  \norm{F_z(x)}^p\le 2^p\big(H_z(x,y)+\norm{F_z(y)}^p\big).
+\]
+The second term in parentheses is finite and constant in $x$, so
+$\int H_z(x,y)\,d\mu(x)=\infty$. Thus $J(z)=\infty$ and $f=\tfrac32 F_z$
+again satisfies both conclusions.
+\end{proof}
+
+\begin{thebibliography}{1}
+\bibitem{Naor}
+A.~Naor, \emph{An average John theorem},
+\href{https://doi.org/10.2140/gt.2021.25.1631}{Geom.\ Topol.\ \textbf{25} (2021), 1631--1717}.
+Numbering follows \href{https://arxiv.org/abs/1905.01280v2}{arXiv:1905.01280v2},
+pp.~30--31.
+\end{thebibliography}
+\end{document}
